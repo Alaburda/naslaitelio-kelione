@@ -11,7 +11,7 @@
 
 :root{
   --jura:#a9c4b8;--jura-tamsi:#5d877b;--popierius:#f4ecdb;--popierius-2:#eadfc8;
-  --rasalas:#16232b;--rasalas-2:#4a5356;--cinoberis:#b8241a;--linija:#cfc3aa;
+  --rasalas:#16232b;--rasalas-2:#4a5356;--cinoberis:#b8241a;--ruda:#8a5a1c;--linija:#cfc3aa;
   --antr:"Grenze Gotisch","Alegreya",serif;--tekst:Alegreya,Georgia,serif;--sans:"Alegreya Sans","Segoe UI",sans-serif;
   --krastas:clamp(1.25rem,4vw,4rem);
 }
@@ -134,6 +134,8 @@ td:last-child,th:last-child{text-align:right;padding-right:0}
 #apsauga{--v:21rem}
 .zm{width:16px;height:30px;flex:none}
 .zm.sa{fill:var(--rasalas)}.zm.sg{fill:var(--jura-tamsi)}.zm.zd{fill:none;stroke:var(--jura-tamsi);stroke-width:1.2}
+.zm.zv{fill:var(--ruda)}.zv .skyle,.skyle{fill:var(--popierius)}.skyle-l{fill:none;stroke:var(--popierius);stroke-width:1.1}
+.zm-eile .zverys{gap:.5rem 1.1rem}
 .zm-eile{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem}
 .zm-eile span{display:flex;flex-wrap:wrap;gap:4px}
 .zm-eile span:empty{display:none}

@@ -20,14 +20,17 @@ window.DIENOS = [
 { n:'Jūra į Egiptą', d:9, g:'k' },{ n:'Egiptas', d:62, g:'k' },{ n:'Audros iki Kretos', d:14, g:'k' },{ n:'Kretoje laukiant pavasario', d:110, g:'s' },
 { n:'Jonijos salos ir Adrijos jūra', d:26, g:'k' },{ n:'Per Italiją', d:27, g:'k' },{ n:'Venecijoje gydantis', d:32, g:'s' },{ n:'Namo per Alpes ir Vieną', d:58, g:'k' }
 ];
-/* Savi ir samdyta apsauga. sa – Radvila ir dienoraštyje minimi bendrakeleiviai (bent tiek), sg – sargai, zd – tik pažadėti, p – 1925 m. leidimo puslapiai */
+/* Savi ir samdyta apsauga. zv – žvėrys ir mumijos [ženklas, kiek piešti, užrašas], sa – Radvila ir dienoraštyje minimi bendrakeleiviai (bent tiek), sg – sargai, zd – tik pažadėti, p – 1925 m. leidimo puslapiai */
 window.APSAUGA = [
 { k:'Per Libaną į Damaską', d:'1583 m. birželis', sa:9, sg:4, t:'Du raiti ir du pėsti janyčarai.', p:'15' },
 { k:'Iš Damasko į Jeruzalę', d:'1583 m. birželis', sa:9, sg:11, t:'Būrio vadas, penki raiti ir penki pėsti janyčarai.', p:'20' },
 { k:'Prie Negyvosios jūros', d:'1583 m. liepa', sa:10, sg:4, zd:15, t:'Trys janyčarai ir vedlys arabas. Jis žadėjo atsivesti dar penkiolika lankininkų.', p:'56' },
 { k:'Iš Jeruzalės į Jafą', d:'1583 m. liepa', sa:10, sg:2, t:'Vienas janyčaras iš Jeruzalės, antras prisidėjo Ramloje.', p:'71–75' },
+{ k:'Laivu iš Jafos į Tripolį', d:'1583 m. liepa', sa:10, zv:[['antis',1,'gyva „antis“']], t:'Žalsvai mėlynas paukštis ilgomis kojomis – italo vyskupo dovana.', p:'76' },
 { k:'Jūra į Egiptą', d:'1583 m. rugpjūtis', sa:7, sg:2, t:'Achmetas ir dar vienas janyčaras. Laive iš viso buvo apie 40 žmonių.', p:'82' },
 { k:'Nilu prie Sakaros', d:'1583 m. rugsėjis', sa:6, sg:5, t:'Trys janyčarai ir du arabai nakties sargybai. Barkoje – devyni ilgi šautuvai.', p:'110' },
+{ k:'Iš Aleksandrijos į Kretą', d:'1583 m. spalis', sa:7, zv:[['leopardas',2,'2 leopardai'],['ozys',3,'3 kalnų ožiai'],['civeta',1,'civeta'],['mangusta',2,'2 mangustos'],['bezdzione',13,'keliolika beždžionių'],['papuga',2,'papūgos'],['mumija',2,'2 mumijos']], t:'Mumijos gulėjo šešiose dėžėse, septintojoje – stabukai. Turkų muitininkams vertėjas pasakė, kad ten vėžlių kiautai ir kriauklės.', p:'124, 131' },
+{ k:'Iš Korfu į Veneciją', d:'1584 m. kovas', sa:2, zv:[['ozys',1,'kalnų ožys ir kiti išlikę žvėrys']], t:'Bylina ir kunigas Simonas plaukė su žvėrimis, o Radvila pasuko į Italiją. Mumijų ir dalies beždžionių jau buvo netekę, o iš trijų ožių Veneciją pasiekė vienas.', p:'124, 133, 147' },
 { k:'Per Italiją iki apiplėšimo', d:'1584 m. kovas', sa:7, sg:0, t:'Apsaugos nebuvo, tik penki ilgi šautuvai. Čia juos ir apiplėšė.', p:'151–152' },
 { k:'Po apiplėšimo: iš Peskaros', d:'1584 m. kovo 21 d.', sa:7, sg:2, t:'Pranciškus, aštuonerius metus buvęs banditu, ir kunigas, kurio du broliai buvo banditai.', p:'155' },
 { k:'Iš Džulianovos už Tronto upės', d:'1584 m. kovo 22 d.', sa:7, sg:5, t:'Išjojo su penkiais banditų pažįstamais. Palydovą davė ir vieno banditų vado motina.', p:'155–156' }

@@ -41,8 +41,9 @@
     return p;
   };
 
-  const VANDENYS = [['Viduržemio jūra', 18.5, 34.6, 0], ['Adrijos jūra', 15.6, 42.75, 1.6], ['Baltijos jūra', 19.2, 56, 0], ['Juodoji jūra', 34, 43.3, 0], ['Egėjo jūra', 25, 38.9, 2], ['Raudonoji jūra', 36.6, 25, 0], ['Negyvoji jūra', 35.46, 31.45, 60], ['Galilėjos ež.', 35.6, 32.83, 60]];
-  const SALYS = [['Lietuvos Didžioji Kunigaikštystė', 27.5, 54.6], ['Lenkija', 19.5, 51.9], ['Osmanų imperija', 31.5, 39], ['Egiptas', 29.4, 28.7], ['Šventoji Rymo imperija', 11.5, 50.2], ['Neapolio karalystė', 15.3, 40.6, 3]];
+  const VANDENYS = [['Viduržemio jūra', [[18.6, 33.35], [18.6, 32.6], [18.5, 34.6], [30, 33.4]], 0, 0], ['Adrijos jūra', 15.6, 42.75, 1.6], ['Baltijos jūra', 19.2, 56, 0], ['Juodoji jūra', 34, 43.3, 0], ['Egėjo jūra', 25, 38.9, 2], ['Raudonoji jūra', 36.6, 25, 0], ['Negyvoji jūra', 35.46, 31.45, 60], ['Galilėjos ež.', 35.6, 32.83, 60]];
+  // mn, mx – masteliai, kuriais užrašas rodomas; kelios vietos – atsarginės, jei pirmoji užimta
+  const SALYS = [['Abiejų Tautų Respublika', [[23.4, 51.7], [24.5, 51], [22.5, 52.4], [26, 50.5]], 0, 0, 1.7], ['Lietuvos Didžioji Kunigaikštystė', [[27.4, 54.3], [26.4, 54.15], [27, 52.4]], 0, 1.7], ['Lenkijos Karalystė', [[20, 51.7], [19.4, 51.2], [22.5, 51]], 0, 1.7], ['Osmanų imperija', [[33.8, 39.1], [33, 38.7], [32.2, 39.6], [31.5, 39]], 0], ['Egiptas', 29.4, 28.7], ['Šventoji Romos imperija', 11.5, 50.2], ['Neapolio karalystė', 15.3, 40.6, 3]];
   const VIETOS = [['Vilnius', 25.28, 54.69, 0], ['Gardinas', 23.83, 53.68, 2.5], ['Krokuva', 19.94, 50.06, 0], ['Viena', 16.37, 48.21, 0], ['Insbrukas', 11.4, 47.27, 3], ['Roma', 12.48, 41.9, 0], ['Konstantinopolis', 28.97, 41.01, 0], ['Otrantas', 18.49, 40.15, 4], ['Famagusta', 33.94, 35.12, 8], ['Limasolis', 33.04, 34.68, 8], ['Larnaka', 33.62, 34.92, 8], ['Beirutas', 35.5, 33.89, 10], ['Ramla', 34.87, 31.93, 14], ['Nablusas', 35.26, 32.21, 12], ['Dženinas', 35.3, 32.46, 16], ['Taboras', 35.39, 32.69, 16], ['Betsaida', 35.55, 32.89, 16], ['Jerichas', 35.45, 31.86, 22], ['Mar Saba', 35.33, 31.705, 26], ['Betliejus', 35.2, 31.7, 26], ['Rozeta', 30.42, 31.4, 8], ['Sitija', 26.1, 35.2, 8], ['Retimnas', 24.47, 35.37, 9], ['Chanija', 24.02, 35.51, 7], ['Zadaras', 15.22, 44.12, 6], ['Salis', 15.16, 43.94, 10], ['Porečas', 13.59, 45.23, 7], ['Lečė', 18.17, 40.35, 9], ['Barleta', 16.28, 41.32, 8], ['Peskara', 14.21, 42.46, 8], ['Loretas', 13.61, 43.44, 9], ['Ravena', 12.2, 44.42, 7], ['Ferara', 11.62, 44.84, 7], ['Ehdenas', 35.97, 34.31, 18], ['Karpatas', 27.15, 35.55, 6], ['Rodas', 28.1, 36.2, 6], ['Fanas', 19.4, 39.85, 9]];
 
   // Glotni kreivė per tarpinius taškus (Catmull–Rom)
@@ -119,6 +120,15 @@
       c.strokeStyle = SP.rasalas; c.lineWidth = 1.1; c.stroke(Z); pasaulis();
       c.strokeStyle = SP.banga; c.lineWidth = Math.min(2.2, .7 + v.m * .12) * px; c.stroke(GEO2.upes);
       c.fillStyle = SP.jura; c.fill(GEO2.ezerai); c.strokeStyle = SP.rasalas; c.lineWidth = .7 * px; c.stroke(GEO2.ezerai);
+      // Vėjų rožė spindulių centre
+      ekranas(); const R = Math.min(46, Math.max(17, 24 * Math.sqrt(v.m)));
+      c.lineWidth = 1; c.strokeStyle = SP.rasalas; c.fillStyle = SP.jura; c.beginPath(); c.arc(rx, ry, R * .62, 0, 7); c.fill(); c.stroke();
+      for (const [pr, ilg] of [[Math.PI / 4, .7], [0, 1]]) for (let i = 0; i < 4; i++) for (const s of [1, -1]) {
+        const a = pr + i * Math.PI / 2, q = a + s * Math.PI / 4;
+        c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx + Math.sin(a) * R * ilg, ry - Math.cos(a) * R * ilg); c.lineTo(rx + Math.sin(q) * R * .24, ry - Math.cos(q) * R * .24); c.closePath();
+        c.fillStyle = s > 0 ? SP.rasalas : SP.zeme; c.fill(); c.stroke();
+      }
+      pasaulis();
       // Kelias: visas – blankus, nueitas – cinoberis
       const linija = (iki, sp, pl, br) => {
         c.strokeStyle = sp; c.lineWidth = pl * px;
@@ -164,6 +174,7 @@
       const [zx, zy] = this.i(taske(this.p)); const J = this.i(proj([35.23, 31.78])), zr = Math.hypot(zx - J[0], zy - J[1]) < 7 ? 20 : 9;
       uzimta.push([zx - zr, zy - zr, zx + zr, zy + zr]); const jr = v.m > 14 ? 11 : 9;
       this.kryzius(...J, jr);
+      { const [rx, ry] = this.i(proj([18.6, 35.2])), R = Math.min(46, Math.max(17, 24 * Math.sqrt(v.m))); uzimta.push([rx - R, ry - R, rx + R, ry + R]); }
       this.taskai = [];
       const buvo = new Set(), pagrindines = !this.zenklai && mazas && new Set(['isvykimas', 'venecija', 'zantas', 'kreta', 'jeruzale', 'kairas', 'aleksandrija', 'baris']);
       for (const s of STOTYS) { const [x, y] = this.i(vieta(s)); uzimta.push([x - 4, y - 4, x + 4, y + 4]); }
@@ -185,12 +196,15 @@
         if (tekstas(t, x, y, `400 ${mazas ? 13 : 14}px Alegreya, serif`, SP.blankus, 14)) { c.beginPath(); c.arc(x, y, 2, 0, 7); c.fillStyle = SP.blankus; c.fill(); }
       }
       const placiai = (t, lo, la, sr, sp, halo) => {
-        c.font = sr; c.letterSpacing = '2px'; const [x, y] = this.i(proj([lo, la])), W = c.measureText(t).width, b = [x - W / 2, y - 10, x + W / 2, y + 10];
-        if (telpa(b)) { uzimta.push(b); c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 4; c.strokeStyle = halo; c.strokeText(t, x, y); c.fillStyle = sp; c.fillText(t, x, y); }
+        c.font = sr; c.letterSpacing = '2px'; const W = c.measureText(t).width;
+        for (const v of Array.isArray(lo) ? lo : [[lo, la]]) {
+          const [x, y] = this.i(proj(v)), b = [x - W / 2, y - 10, x + W / 2, y + 10]; if (!telpa(b)) continue;
+          uzimta.push(b); c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 4; c.strokeStyle = halo; c.strokeText(t, x, y); c.fillStyle = sp; c.fillText(t, x, y); break;
+        }
         c.letterSpacing = '0px';
       };
       for (const [t, lo, la, mn] of VANDENYS) if (v.m >= mn && (v.m < 9 || mn > 9)) placiai(t, lo, la, `italic 400 ${mazas ? 14 : 17}px Alegreya, serif`, '#2f5a50', SP.jura);
-      if (v.m < 5) for (const [t, lo, la, mn = 0] of SALYS) if (v.m >= mn) placiai(t, lo, la, `400 ${mazas ? 12 : 14}px "Alegreya Sans", sans-serif`, '#6f6b5c', SP.zeme);
+      if (v.m < 5) for (const [t, lo, la, mn = 0, mx = 99] of SALYS) if (v.m >= mn && v.m < mx) placiai(t, lo, la, `400 ${mazas ? 12 : 14}px "Alegreya Sans", sans-serif`, '#6f6b5c', SP.zeme);
     }
     // Perėjimas prie stoties: žymeklis eina keliu, kamera seka
     eiti(i, { greitai = false, vaizdas = null, trukme } = {}) {
