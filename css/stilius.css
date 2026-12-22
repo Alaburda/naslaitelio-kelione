@@ -131,7 +131,22 @@ td:last-child,th:last-child{text-align:right;padding-right:0}
 .asis span.jz{color:var(--cinoberis);font-weight:700;bottom:1.7rem;transform:translateX(-50%)}
 
 .apsauga-h{font-size:1.75rem;margin:clamp(3rem,7vh,5rem) 0 .6rem}
-#apsauga{--v:21rem}
+#apsauga{--v:21rem;--b:3.4rem;--x:7px;--y:31px}
+#apsauga .zmogus{position:relative;padding-left:var(--b)}
+#apsauga .atsaka{padding-left:calc(var(--b) + 2.2rem)}
+/* Bėgis: ištisinė linija – Radvilos kelias, punktyras – atsiskyrusi grupė */
+.begis{position:absolute;inset:-1px auto 0 0;width:var(--b)}
+.begis::before{content:"";position:absolute;left:calc(var(--x) - 1px);top:0;bottom:0;width:2px;background:var(--rasalas)}
+#apsauga .zmogus:first-child .begis::before{top:50%}
+#apsauga .zmogus.susitinka .begis::before{bottom:50%}
+.begis::after{content:"";position:absolute;left:calc(var(--x) - 5px);top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:var(--rasalas)}
+.atsaka .begis::after{left:calc(var(--y) - 5px);top:calc(50% - 4px);width:8px;height:8px;background:var(--ruda)}
+.atsaka,.salia,.susitinka{--punktyras:2px dashed color-mix(in srgb,var(--ruda) 80%,transparent)}
+.atsaka::before,.susitinka::before{content:"";box-sizing:border-box;position:absolute;left:var(--x);width:calc(var(--y) - var(--x));height:calc(50% - 5px);top:0;border-right:var(--punktyras)}
+.atsaka::before{border-top:var(--punktyras);border-top-right-radius:20px;top:8px;height:calc(50% - 13px)}
+.susitinka::before{border-bottom:var(--punktyras);border-bottom-right-radius:20px;height:50%}
+.atsaka::after,.salia::after{content:"";position:absolute;left:calc(var(--y) - 2px);top:0;bottom:-1px;border-left:var(--punktyras)}
+.atsaka::after{top:calc(50% + 5px)}
 .zm{width:16px;height:30px;flex:none}
 .zm.sa{fill:var(--rasalas)}.zm.sg{fill:var(--jura-tamsi)}.zm.zd{fill:none;stroke:var(--jura-tamsi);stroke-width:1.2}
 .zm.zv{fill:var(--ruda)}.zv .skyle,.skyle{fill:var(--popierius)}.skyle-l{fill:none;stroke:var(--popierius);stroke-width:1.1}
@@ -185,7 +200,7 @@ dialog img{max-height:78vh;width:auto;margin:0 auto}
   .stotis+.stotis{margin-top:3.5rem}
   .stotis blockquote>p.lt{font-size:1.3125rem}
   .langeliai{grid-template-columns:repeat(15,1fr);max-width:24rem}
-  .zmogus,.asis{grid-template-columns:1fr;gap:.4rem}#apsauga .zmogus{gap:.8rem}
+  .zmogus,.asis{grid-template-columns:1fr;gap:.4rem}#apsauga .zmogus{gap:.8rem}#apsauga{--b:2.5rem;--y:25px}#apsauga .atsaka{padding-left:3.4rem}
   .asis div{grid-column:1}
   .eile{height:2.6rem}.eile .pab{left:auto;right:calc(100% - var(--b));padding:0;top:1rem}.eile .jer{top:0;bottom:1rem}
   .liko-tinklas,.salt-tinklas{grid-template-columns:1fr}

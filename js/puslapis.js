@@ -15,6 +15,11 @@
   const maza = matchMedia('(max-width:860px)');
 
   /* Vaizdai */
+  // Nepavykus įkelti vaizdo, dar kartą bandoma po sekundės
+  document.addEventListener('error', e => {
+    const i = e.target; if (i.tagName !== 'IMG' || i.dataset.k || !i.getAttribute('src')) return;
+    i.dataset.k = 1; setTimeout(() => { i.loading = 'eager'; i.src = i.getAttribute('src') + '?k=' + Date.now(); }, 1000);
+  }, true);
   const autorius = v => `${v.a}${v.n ? ' ' + v.n : ''}`;
   const img = (id, tingiai = true) => { const v = VAIZDAI[id]; return `<img src="img/${id}.webp" width="${v.w}" height="${v.h}" alt="${v.t}" ${tingiai ? 'loading="lazy"' : ''} decoding="async">`; };
   const figura = id => `<figure><button type="button" data-vaizdas="${id}" aria-label="Padidinti: ${VAIZDAI[id].t}">${img(id)}</button><figcaption>${VAIZDAI[id].t}. ${autorius(VAIZDAI[id])}</figcaption></figure>`;
@@ -26,12 +31,12 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-vaizdas]'); if (!b) return;
     const id = b.dataset.vaizdas, v = VAIZDAI[id], im = langas.querySelector('img');
-    im.src = `img/${id}.webp`; im.alt = v.t; im.width = v.w; im.height = v.h;
-    $('.perziura-apie').innerHTML = `<p>${v.t}. ${autorius(v)} <a href="${v.url}">Didesnis vaizdas „Wikimedia Commons“ svetainėje</a> (${v.lic})</p>`;
+    delete im.dataset.k; im.src = `img/${id}.webp`; im.alt = v.t; im.width = v.w; im.height = v.h;
+    $('.perziura-apie').innerHTML = `<p>${v.t}. ${autorius(v)} <a href="${v.url}" target="_blank" rel="noopener">Didesnis vaizdas „Wikimedia Commons“ svetainėje</a> (${v.lic})</p>`;
     langas.showModal();
   });
   langas.addEventListener('click', e => { if (e.target === langas || e.target.closest('.uzdaryti')) langas.close(); });
-  $('#kreditai').innerHTML = Object.values(VAIZDAI).map(v => `<li><a href="${v.url}">${v.t}</a>. ${v.a} ${v.lic}.</li>`).join('');
+  $('#kreditai').innerHTML = Object.values(VAIZDAI).map(v => `<li><a href="${v.url}" target="_blank" rel="noopener">${v.t}</a>. ${v.a} ${v.lic}.</li>`).join('');
 
   /* Stotys */
   const VARDAI = { 'Andrius Skorulskis': 'Skorulskis', 'Jurgis Kosas': 'Kosas', 'Jeremijas Giermekas': 'virėjas Giermekas', 'Petras Bylina': 'Bylina', 'Baronas Abraomas Dona': 'baronas Dona', 'Mykolas Konarskis': 'Konarskis', 'Leonardas Pacifikas ir bendrabrolis': 'du jėzuitai', 'Hanusas Scholtzas': 'chirurgas Scholtzas', 'Janyčaras Achmetas': 'janyčaras Achmetas', 'Kunigas Simonas Albimontanas': 'kunigas Simonas', 'Aleksandras Cesarini': 'Cesarini' };
@@ -134,5 +139,5 @@
   }).join('');
   const zm = (n, r) => `<svg class="zm ${r}"><use href="#zm-${r === 'sa' ? 'sa' : 'sg'}"/></svg>`.repeat(n || 0);
   const PL = { leopardas: 44, ozys: 36, civeta: 44, mangusta: 40, bezdzione: 26, papuga: 20, antis: 34, mumija: 14 };
-  $('#apsauga').innerHTML = APSAUGA.map(r => `<div class="zmogus"><div><h3>${r.k}</h3><p>${r.d.replace(/\.$/, '')}. ${r.t} <span class="psl">(p. ${r.p})</span></p></div><div><div class="zm-eile" aria-hidden="true"><span>${zm(r.sa, 'sa')}</span><span>${zm(r.sg, 'sg')}${zm(r.zd, 'zd')}</span>${r.zv ? `<span class="zverys">${r.zv.map(([z, n]) => `<span>${`<svg class="zm zv" style="width:${PL[z]}px"><use href="#zv-${z}"/></svg>`.repeat(n)}</span>`).join('')}</span>` : ''}</div><p>Savi: ${r.sa}.${r.sg === undefined ? '' : ` Apsauga: ${r.sg || 'nėra'}${r.zd ? `, pažadėta dar ${r.zd}` : ''}.`}${r.zv ? ` Kartu plaukė: ${r.zv.map(z => z[2]).join(', ')}.` : ''}</p></div></div>`).join('');
+  $('#apsauga').innerHTML = APSAUGA.map(r => `<div class="zmogus ${r.s || ''}"><i class="begis" aria-hidden="true"></i><div><h3>${r.k}</h3><p>${r.d.replace(/\.$/, '')}. ${r.t} <span class="psl">(p. ${r.p})</span></p></div>${r.sa ? `<div><div class="zm-eile" aria-hidden="true"><span>${zm(r.sa, 'sa')}</span><span>${zm(r.sg, 'sg')}${zm(r.zd, 'zd')}</span>${r.zv ? `<span class="zverys">${r.zv.map(([z, n]) => `<span>${`<svg class="zm zv" style="width:${PL[z]}px"><use href="#zv-${z}"/></svg>`.repeat(n)}</span>`).join('')}</span>` : ''}</div><p>Savi: ${r.sa}.${r.sg === undefined ? '' : ` Apsauga: ${r.sg || 'nėra'}${r.zd ? `, pažadėta dar ${r.zd}` : ''}.`}${r.zv ? ` Kartu plaukė: ${r.zv.map(z => z[2]).join(', ')}.` : ''}</p></div>` : ''}</div>`).join('');
 })();
