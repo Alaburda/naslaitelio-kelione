@@ -43,8 +43,8 @@
 
   const VANDENYS = [['Viduržemio jūra', [[18.6, 33.35], [18.6, 32.6], [18.5, 34.6], [30, 33.4]], 0, 0], ['Adrijos jūra', 15.6, 42.75, 1.6], ['Baltijos jūra', 19.2, 56, 0], ['Juodoji jūra', 34, 43.3, 0], ['Egėjo jūra', 25, 38.9, 2], ['Raudonoji jūra', 36.6, 25, 0], ['Negyvoji jūra', 35.46, 31.45, 60], ['Galilėjos ež.', 35.6, 32.83, 60]];
   // mn, mx – masteliai, kuriais užrašas rodomas; kelios vietos – atsarginės, jei pirmoji užimta
-  const SALYS = [['Abiejų Tautų Respublika', [[23.4, 51.7], [24.5, 51], [22.5, 52.4], [26, 50.5]], 0, 0, 1.7], ['Lietuvos Didžioji Kunigaikštystė', [[27.4, 54.3], [26.4, 54.15], [27, 52.4]], 0, 1.7], ['Lenkijos Karalystė', [[20, 51.7], [19.4, 51.2], [22.5, 51]], 0, 1.7], ['Osmanų imperija', [[33.8, 39.1], [33, 38.7], [32.2, 39.6], [31.5, 39]], 0], ['Egiptas', 29.4, 28.7], ['Šventoji Romos imperija', 11.5, 50.2], ['Neapolio karalystė', 15.3, 40.6, 3]];
-  const VIETOS = [['Vilnius', 25.28, 54.69, 0], ['Gardinas', 23.83, 53.68, 2.5], ['Krokuva', 19.94, 50.06, 0], ['Viena', 16.37, 48.21, 0], ['Insbrukas', 11.4, 47.27, 3], ['Roma', 12.48, 41.9, 0], ['Konstantinopolis', 28.97, 41.01, 0], ['Otrantas', 18.49, 40.15, 4], ['Famagusta', 33.94, 35.12, 8], ['Limasolis', 33.04, 34.68, 8], ['Larnaka', 33.62, 34.92, 8], ['Beirutas', 35.5, 33.89, 10], ['Ramla', 34.87, 31.93, 14], ['Nablusas', 35.26, 32.21, 12], ['Dženinas', 35.3, 32.46, 16], ['Taboras', 35.39, 32.69, 16], ['Betsaida', 35.55, 32.89, 16], ['Jerichas', 35.45, 31.86, 22], ['Mar Saba', 35.33, 31.705, 26], ['Betliejus', 35.2, 31.7, 26], ['Rozeta', 30.42, 31.4, 8], ['Sitija', 26.1, 35.2, 8], ['Retimnas', 24.47, 35.37, 9], ['Chanija', 24.02, 35.51, 7], ['Zadaras', 15.22, 44.12, 6], ['Salis', 15.16, 43.94, 10], ['Porečas', 13.59, 45.23, 7], ['Lečė', 18.17, 40.35, 9], ['Barleta', 16.28, 41.32, 8], ['Peskara', 14.21, 42.46, 8], ['Loretas', 13.61, 43.44, 9], ['Ravena', 12.2, 44.42, 7], ['Ferara', 11.62, 44.84, 7], ['Ehdenas', 35.97, 34.31, 18], ['Karpatas', 27.15, 35.55, 6], ['Rodas', 28.1, 36.2, 6], ['Fanas', 19.4, 39.85, 9]];
+  const SALYS = [['Lombardija', [[10.45, 45.88], [9.9, 44.75]], 0, 3], ['Abiejų Tautų Respublika', [[23.4, 51.7], [24.5, 51], [22.5, 52.4], [26, 50.5]], 0, 0, 1.7], ['Lietuvos Didžioji Kunigaikštystė', [[27.4, 54.3], [26.4, 54.15], [27, 52.4]], 0, 1.7], ['Lenkijos Karalystė', [[20, 51.7], [19.4, 51.2], [22.5, 51]], 0, 1.7], ['Osmanų imperija', [[33.8, 39.1], [33, 38.7], [32.2, 39.6], [31.5, 39]], 0], ['Egiptas', 29.4, 28.7], ['Šventoji Romos imperija', 11.5, 50.2], ['Neapolio karalystė', 15.3, 40.6, 3]];
+  const VIETOS = [['Vilnius', 25.28, 54.69, 0], ['Gardinas', 23.83, 53.68, 2.5], ['Krokuva', 19.94, 50.06, 0], ['Viena', 16.37, 48.21, 0], ['Insbrukas', 11.4, 47.27, 3], ['Verona', 10.99, 45.44, 2.5, 1], ['Roma', 12.48, 41.9, 0], ['Konstantinopolis', 28.97, 41.01, 0], ['Otrantas', 18.49, 40.15, 4], ['Famagusta', 33.94, 35.12, 8], ['Limasolis', 33.04, 34.68, 8], ['Larnaka', 33.62, 34.92, 8], ['Beirutas', 35.5, 33.89, 10], ['Ramla', 34.87, 31.93, 14], ['Nablusas', 35.26, 32.21, 12], ['Dženinas', 35.3, 32.46, 16], ['Taboras', 35.39, 32.69, 16], ['Betsaida', 35.55, 32.89, 16], ['Jerichas', 35.45, 31.86, 22], ['Mar Saba', 35.33, 31.705, 26], ['Betliejus', 35.2, 31.7, 26], ['Rozeta', 30.42, 31.4, 8], ['Sitija', 26.1, 35.2, 8], ['Retimnas', 24.47, 35.37, 9], ['Chanija', 24.02, 35.51, 7], ['Zadaras', 15.22, 44.12, 6], ['Salis', 15.16, 43.94, 10], ['Porečas', 13.59, 45.23, 7], ['Lečė', 18.17, 40.35, 9], ['Barleta', 16.28, 41.32, 8], ['Peskara', 14.21, 42.46, 8], ['Loretas', 13.61, 43.44, 9], ['Ravena', 12.2, 44.42, 7], ['Ferara', 11.62, 44.84, 7], ['Ehdenas', 35.97, 34.31, 18], ['Karpatas', 27.15, 35.55, 6], ['Rodas', 28.1, 36.2, 6], ['Fanas', 19.4, 39.85, 9]];
 
   // Glotni kreivė per tarpinius taškus (Catmull–Rom)
   const glotninti = t => {
@@ -162,9 +162,9 @@
     uzrasai(c) {
       const uzimta = [], { w, h, v } = this, mazas = w < 560;
       const telpa = b => b[0] > 4 && b[1] > 4 && b[2] < w - 4 && b[3] < h - 4 && !uzimta.some(u => b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1]);
-      const tekstas = (t, x, y, sriftas, sp, dydis, halo = SP.zeme) => {
+      const tekstas = (t, x, y, sriftas, sp, dydis, apacioje, halo = SP.zeme) => {
         c.font = sriftas; const W = c.measureText(t).width, tarp = dydis > 19 ? 24 : 11;
-        for (const [ax, ay] of [[tarp, 0], [-tarp - W, 0], [-W / 2, -dydis * .95], [-W / 2, dydis * .95], [-W * .25, dydis * 1.1]]) {
+        for (const [ax, ay] of [...(apacioje ? [[-W / 2, dydis * .95]] : []), [tarp, 0], [-tarp - W, 0], [-W / 2, -dydis * .95], [-W / 2, dydis * .95], [-W * .25, dydis * 1.1]]) {
           const b = [x + ax - 2, y + ay - dydis * .55, x + ax + W + 2, y + ay + dydis * .55];
           if (!telpa(b)) continue;
           uzimta.push(b); c.textAlign = 'left'; c.textBaseline = 'middle'; c.lineWidth = 4; c.strokeStyle = halo; c.strokeText(t, x + ax, y + ay); c.fillStyle = sp; c.fillText(t, x + ax, y + ay); return true;
@@ -190,10 +190,10 @@
         const D = i === this.akt && this.zenklai ? 21 : s.id === 'jeruzale' ? 20 : mazas ? 15 : 16;
         tekstas(pav, x, y, `${D > 16 ? 700 : 500} ${D}px Alegreya, serif`, D === 20 || s.svarbi ? SP.cinoberis : SP.rasalas, D);
       }
-      for (const [t, lo, la, mn] of VIETOS) {
+      for (const [t, lo, la, mn, apacioje] of VIETOS) {
         if (v.m < mn) continue; const [x, y] = this.i(proj([lo, la])); if (x < 0 || y < 0 || x > w || y > h) continue;
         if (this.taskai.some(q => Math.hypot(q[0] - x, q[1] - y) < 10)) continue;
-        if (tekstas(t, x, y, `400 ${mazas ? 13 : 14}px Alegreya, serif`, SP.blankus, 14)) { c.beginPath(); c.arc(x, y, 2, 0, 7); c.fillStyle = SP.blankus; c.fill(); }
+        if (tekstas(t, x, y, `400 ${mazas ? 13 : 14}px Alegreya, serif`, SP.blankus, 14, apacioje)) { c.beginPath(); c.arc(x, y, 2, 0, 7); c.fillStyle = SP.blankus; c.fill(); }
       }
       const placiai = (t, lo, la, sr, sp, halo) => {
         c.font = sr; c.letterSpacing = '2px'; const W = c.measureText(t).width;
