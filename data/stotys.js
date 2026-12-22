@@ -157,7 +157,7 @@ window.STOTYS = [
   q:[{lt:'Kadangi parsibeldžiau labai silpnos sveikatos, be paliovos gydžiausi.', pl:'…iżem barzo z słabym zdrowiem się przywlókł, ustawiczniem się leczył.', p:159}],
   im:[] },
 { id:'namo', zyma:'Nesvyžius', t:'Gardinas ir Nesvyžius', p:'Kelionės pabaiga', a:'1584-07-02', b:'1584-07-02', vieta:[26.69,53.22], c:[24,52.6], z:14, ap:1, kelias:[[11.6,45.7],[11.12,46.07],[11.4,47.27],[13.47,48.57],[16.37,48.21],[18.4,49.9],[21,52],[23.83,53.68],[26.69,53.22]],
-  txt:['Per Tridentą ir Insbruką, paskui Dunojumi iki Vienos. Gegužės 29 d. Radvila pasiekė Lenkijos sieną, birželio 22 d. Gardine pasisveikino su karaliumi, kuris šįkart pagyrė, kad nepaklausė jo patarimo.',
+  txt:['Grįžimui namo dienoraštis skiria vos kelis sakinius. Keliauta per Tridentą ir Insbruką, paskui Dunojumi iki Vienos. Gegužės 29 d. Radvila pasiekė Lenkijos sieną, birželio 22 d. Gardine pasisveikino su karaliumi, kuris šįkart pagyrė, kad nepaklausė jo patarimo.',
        'Lapkritį jis vedė Elžbietą Eufemiją Višnioveckaitę. Našlaitėlis mirė 1616 m. ir savo prašymu palaidotas Nesvyžiuje su piligrimo drabužiais.'],
   q:[{lt:'[Liepos] antrą dieną – į gimtąjį lizdą, Nesvyžių… Už tai tebūna pašlovintas Dievo vardas per amžius. Amen.', pl:'2 die do ojczystego gniazda Nieświża… Z czego niechaj będzie imię Boże pochwalone na wieki. Amen.', p:160}],
   im:['batoras'] }
