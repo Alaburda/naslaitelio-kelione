@@ -2,9 +2,13 @@
    c: žemėlapio centras [ilguma, platuma]; vieta: pati vieta, jei ne centre; zyma: užrašas žemėlapyje; z: žemėlapio plotis laipsniais; kelias: tarpiniai taškai nuo ankstesnės stoties;
    ap: kelias tik apytikris; q.p – puslapis J. Czubeko leidime (1925). */
 window.STOTYS = [
-{ id:'isvykimas', t:'Nesvyžius', p:'Išvykimas', a:'1582-09-26', b:'1582-09-26', c:[26.69,53.22], z:16, data:'1582 m. rugsėjo 16 d.', pastaba:'Senuoju kalendoriumi. Naujuoju – rugsėjo 26 d.',
-  txt:['Rugpjūtį Radvila nuvyko į Gardiną atsisveikinti su karaliumi Steponu Batoru, paskui grįžo į Nesvyžių ir iš čia leidosi į kelią. Karalius patarė keliauti sausuma per Konstantinopolį, su sultono raštu ir janyčarais. Radvila pasirinko jūrą.',
-       'Tai jį, ko gero, išgelbėjo. Kol jis keliavo, kazokai sugriovė turkų Tehinią (Benderus). Konstantinopolyje turkai nukirsdino lenką Jokūbą Podlodovskį, o patį Radvilą įsakė suimti.',
+{ id:'gardinas', t:'Gardinas', p:'Atsisveikinimas su karaliumi', a:'1582-08-31', b:'1582-08-31', vieta:[23.83,53.68], c:[25,53.4], z:13, data:'1582 m. rugpjūtis', pastaba:'Tikslios dienos dienoraštis nenurodo.',
+  txt:['Radvila sutvarkė namų reikalus ir surašė testamentą: nebesitikėjo pamatyti tėvynės. Tada nuvyko į Gardiną atsisveikinti su karaliumi Steponu Batoru. Karalius jį atkalbinėjo: su silpna sveikata verčiau vykti į Romą, kur popiežius galėtų pakeisti įžadą kitu.',
+       'Kai Radvila nenusileido, karalius patarė keliauti sausuma per Konstantinopolį, su sultono raštu ir janyčarais. Radvila pasirinko jūrą ir grįžo į Nesvyžių ruoštis.'],
+  q:[{lt:'Dievo bijočiau, o ir ne tik žmonių, bet ir paties savęs gėdyčiausi, jei turėčiau persigalvoti.', pl:'…bo i Pana Boga bym się bał, a nie tylko ludzi, ale samego siebiebym się wstydził, bym miał odmienić.', p:4}],
+  im:['gardinas'] },
+{ id:'isvykimas', t:'Nesvyžius', p:'Išvykimas', a:'1582-09-26', b:'1582-09-26', c:[26.69,53.22], z:16, ap:1, kelias:[[25.2,53.2]], data:'1582 m. rugsėjo 16 d.', pastaba:'Senuoju kalendoriumi. Naujuoju – rugsėjo 26 d.',
+  txt:['Grįžęs iš Gardino, Radvila viską jau turėjo paruošta. Iš Nesvyžiaus jis pasuko į Veneciją, iš kurios į Rytus plaukdavo laivai.',
        'Kol jis keliavo per Europą, popiežius Grigalius XIII pakeitė kalendorių ir iš 1582-ųjų dingo dešimt dienų. Dienoraštyje tam skirtas vienas sakinys.'],
   q:[{lt:'Viską jau paruošęs ir per šventuosius sakramentus pavedęs savo kelią Viešpačiui Dievui, rugsėjo šešioliktą dieną išvykau iš Nesvyžiaus.', pl:'…mając już wszystko pogotowiu, zaleciwszy Panu Bogu przez święte Sakramenta drogę swą, dnia szesnastego września wyjachałem z Nieświża.', p:5}],
   im:['nesvyzius'] },
@@ -120,8 +124,11 @@ window.STOTYS = [
 { id:'kreta-2', zyma:'Chanija', t:'Kreta', p:'Įstrigę žiemai', a:'1583-10-23', b:'1584-02-10', vieta:[24.02,35.53], c:[24.9,35.3], z:6, jura:1, kelias:[[26.7,35.35],[26.32,35.3],[26.1,35.22],[25.7,35.36],[25.13,35.36],[24.47,35.4],[24.02,35.53]],
   txt:['Išlipę Salmonės kyšulyje, keliautojai per Sitiją nukako į Kandiją, o gruodį – į Kanėją (Chaniją). Žiemą laivai neplaukė, o ir pats Radvila septynias savaites sirgo.',
        'Kretoje praėjo 110 dienų. Ilgiau per visą kelionę Radvila buvo užstrigęs tik Venecijoje.',
-       'Čia jis sužinojo, ko išvengė. Du iš Konstantinopolio pasitraukę lenkai atvežė sultono leidimą Radvilai keliauti su dvylika žmonių. Tačiau po kazokų antpuolio jo suimti jau buvo išsiųsti keturi pasiuntiniai. Galera į Aleksandriją atplaukė keturiomis dienomis per vėlai. Samarijoje vietoj Radvilos sukaustė penkis kitus krikščionis ir dvi savaites laikė kalėjime.'],
-  q:[{lt:'Uostas po [Sudos tvirtove] toks didelis, kad jame galėtų stovėti iki dviejų tūkstančių laivų.', pl:'Port pod nią tak wielki, że do dwu tysięcy by w nim okrętów mogło stać.', p:141}],
+       'Čia jis sužinojo, ko išvengė. Dar pakeliui į Šventąją Žemę Radvila per karalių paprašė sultono leidimo grįžti per Konstantinopolį. Leidimą gavo, bet jame buvo parašyta, kas jis: Lietuvos didysis maršalka, keliaujantis su dvylika žmonių.',
+       'Tuo metu kazokai, Lenkijos karaliaus valdiniai, sugriovė turkų Tehinią (Benderus), ir vos nekilo karas. Konstantinopolyje nukirsdino lenką Jokūbą Podlodovskį, pasak Radvilos, niekuo nekaltą. Suimti paties Radvilos, vieno aukščiausių karaliaus pareigūnų, išsiuntė keturis pasiuntinius.',
+       'Galera į Aleksandriją atplaukė keturiomis dienomis per vėlai. Samarijoje vietoj Radvilos sukaustė penkis kitus krikščionis ir dvi savaites laikė kalėjime.'],
+  q:[{kas:'Turkų sekretorius – lenkams, atvežusiems leidimą', lt:'Keliaukite, nes mums rūpite ne jūs, o jūsų didžiūnai.', pl:'Eatis, quia non curamus vos, sed principes vestros.', la:1, p:139},
+     {lt:'Uostas po [Sudos tvirtove] toks didelis, kad jame galėtų stovėti iki dviejų tūkstančių laivų.', pl:'Port pod nią tak wielki, że do dwu tysięcy by w nim okrętów mogło stać.', p:141}],
   im:['kreta'] },
 { id:'jonija', zyma:'Korfu', t:'Jonijos salos', p:'Zantas, Kefalonija, Korfu', a:'1584-02-19', b:'1584-03-06', vieta:[19.95,39.6], c:[20.3,38.9], z:6, jura:1, kelias:[[23.4,35.8],[22.4,36.1],[21.4,36.6],[20.95,37.4],[20.95,37.78],[20.55,38.45],[20.3,39.1],[19.95,39.6]],
   txt:['Zante Radvila sužinojo, kad jo brolis Jurgis tapo kardinolu. Ten pat, apvirtus valčiai, nuskendo tarnas vokietis, pasamdytas Kretoje.',
@@ -138,7 +145,7 @@ window.STOTYS = [
        'Bendrakeleivis Aleksandras Cesarini maldavo pasigailėti. Radvila jį sudraudė taip garsiai, kad girdėtų ir banditai. Popiežiaus įsakymu Jokūbas ir keturiolika jo žmonių vėliau buvo nubausti mirtimi.'],
   q:[{lt:'Be reikalo jų prašai: tai geri žmonės, krikščionys, stokoja, tad priversti imti, bet mūsų tikrai neužmuš, juk mes jiems nieko nekalti.', pl:'…ich darmo prosisz, bo ludzie dobrzy, chrześcijanie, iż potrzebę mają, brać muszą, ale nas pewnie nie zabiją, gdyżeśmy im nic nie winni.', p:153}],
   im:['plesikai'] },
-{ id:'ankona', zyma:'Ankona', t:'Loretas ir Ankona', p:'Kunigaikštis be skatiko', a:'1584-03-24', b:'1584-03-27', vieta:[13.51,43.62], c:[13.55,43.5], z:3.6, kelias:[[13.9,42.9],[13.61,43.44],[13.51,43.62]],
+{ id:'ankona', sarga:'iki Tronto upės vedė banditų pažįstami', zyma:'Ankona', t:'Loretas ir Ankona', p:'Kunigaikštis be skatiko', a:'1584-03-24', b:'1584-03-27', vieta:[13.51,43.62], c:[13.55,43.5], z:3.6, kelias:[[13.9,42.9],[13.61,43.44],[13.51,43.62]],
   txt:['Į Ankoną Radvila atvyko be pinigų ir su apdriskusiais drabužiais. Parodė gubernatoriui popiežiaus laišką ir paprašė laiduoti už dviejų šimtų skudų paskolą, bet gubernatorius juo nepatikėjo.',
        'Galiausiai pirklys paskolino, paėmęs užstatu tai, ko plėšikai nerado: deimantais puoštą relikvijorių, auksinį kryželį, grandinėlę ir Skorulskio žiedą. Sužinojęs, kas nutiko, popiežius gubernatorių atleido.'],
   q:[{lt:'Gubernatorius… pažvelgęs į mūsų apdriskusius drabužius, nepatikėjo, kad aš tas ir esu, ir manė, jog mes kažkokie valkatos.', pl:'Gubernator… pojrzawszy na nasze suknie odrapane, nie wierzył, abym ja tym był i mniemał, żeśmy jacy hultaje.', p:157}],
@@ -152,5 +159,5 @@ window.STOTYS = [
   txt:['Per Tridentą ir Insbruką, paskui Dunojumi iki Vienos. Gegužės 29 d. Radvila pasiekė Lenkijos sieną, birželio 22 d. Gardine pasisveikino su karaliumi, kuris šįkart pagyrė, kad nepaklausė jo patarimo.',
        'Lapkritį jis vedė Elžbietą Eufemiją Višnioveckaitę. Našlaitėlis mirė 1616 m. ir savo prašymu palaidotas Nesvyžiuje su piligrimo drabužiais.'],
   q:[{lt:'[Liepos] antrą dieną – į gimtąjį lizdą, Nesvyžių… Už tai tebūna pašlovintas Dievo vardas per amžius. Amen.', pl:'2 die do ojczystego gniazda Nieświża… Z czego niechaj będzie imię Boże pochwalone na wieki. Amen.', p:160}],
-  im:['gardinas'] }
+  im:['batoras'] }
 ];

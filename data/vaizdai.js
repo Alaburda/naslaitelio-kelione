@@ -71,6 +71,15 @@ window.VAIZDAI = {
   "url": "https://commons.wikimedia.org/wiki/File:Mikolaj_Krzysztof_the_Orphan_Radziwill_gifts_and_his_rosary.jpg",
   "lic": "CC BY-SA 4.0"
  },
+ "batoras": {
+  "t": "Karalius Steponas Batoras",
+  "a": "A. Rylis jaunesnysis, apie 1600 m.",
+  "n": "",
+  "w": 900,
+  "h": 1122,
+  "url": "https://commons.wikimedia.org/wiki/File:Riehl_Portrait_of_Stephen_Bathory.jpg",
+  "lic": "Viešoji nuosavybė"
+ },
  "gardinas": {
   "t": "Gardinas",
   "a": "M. Zündtas, 1567 m.",

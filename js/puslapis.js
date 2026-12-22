@@ -43,7 +43,7 @@
       <p class="kada">${s.data || tarpas(s.a, s.b)}${n > 1 ? `, ${n} ${dienu(n)}` : ''}${s.pastaba ? `<small>${s.pastaba}</small>` : ''}</p>
       <h2>${s.t}</h2><p class="kur">${s.p}</p>${im}
       ${s.txt.map(t => `<p>${t}</p>`).join('')}
-      ${s.q.map(q => `<blockquote>${q.kas ? `<p class="kas">${q.kas}:</p>` : ''}<p class="lt">${/^„/.test(q.lt) ? q.lt.replace(/^„(.*)“$/, '„$1“') : `„${q.lt}“`}</p><details><summary>Originalas lenkiškai</summary><p lang="pl">${q.pl}</p><p>Czubek 1925, p. ${q.p}</p></details></blockquote>`).join('')}
+      ${s.q.map(q => `<blockquote>${q.kas ? `<p class="kas">${q.kas}:</p>` : ''}<p class="lt">${/^„/.test(q.lt) ? q.lt.replace(/^„(.*)“$/, '„$1“') : `„${q.lt}“`}</p><details><summary>Originalas ${q.la ? 'lotyniškai' : 'lenkiškai'}</summary><p lang="${q.la ? 'la' : 'pl'}">${q.pl}</p><p>Czubek 1925, p. ${q.p}</p></details></blockquote>`).join('')}
       ${su.length || s.sarga ? `<p class="su">${su.length ? `Kartu keliavo: ${su.join(', ')}.` : ''}${s.sarga ? ` Apsauga: ${s.sarga}.` : ''}</p>` : ''}
     </article>`;
   }).join('');
@@ -68,8 +68,8 @@
     if (i === akt) return; const pirmas = akt < 0; akt = i; laisvas = false; const s = STOTYS[i], n = diena(s.a);
     zem.eiti(i, { greitai: pirmas && i === 0 });
     $('#data').textContent = s.data || data(new Date(s.a));
-    $('#diena').textContent = n ? `Praėjo ${n} ${dienu(n)} iš ${VISO}` : `Laukia ${VISO} dienos kelio`;
-    rod.style.left = pr(n) + '%'; $('#atgal').disabled = !i; $('#pirmyn').disabled = i === STOTYS.length - 1;
+    $('#diena').textContent = n < 0 ? 'Prieš kelionę' : n ? `Praėjo ${n} ${dienu(n)} iš ${VISO}` : `Laukia ${VISO} dienos kelio`;
+    rod.style.left = pr(Math.max(0, n)) + '%'; $('#atgal').disabled = !i; $('#pirmyn').disabled = i === STOTYS.length - 1;
   };
   const siektiStoties = i => { el[i].scrollIntoView(); };
   $('#atgal').onclick = () => siektiStoties(Math.max(0, akt - 1));
@@ -98,7 +98,7 @@
     }
     if (e.pointerType === 'touch') return;
     const a = arti(e); dr.classList.toggle('ant', !!a); zen.hidden = !a;
-    if (a) { const s = STOTYS[a[2]]; zen.textContent = `${s.t}, ${tarpas(s.a, s.b)}`; const pl = zen.offsetWidth / 2 + 6; zen.style.left = Math.min(zem.w - pl, Math.max(pl, a[0])) + 'px'; zen.style.top = Math.max(44, a[1]) + 'px'; }
+    if (a) { const s = STOTYS[a[2]]; zen.textContent = `${s.t}, ${s.data || tarpas(s.a, s.b)}`; const pl = zen.offsetWidth / 2 + 6; zen.style.left = Math.min(zem.w - pl, Math.max(pl, a[0])) + 'px'; zen.style.top = Math.max(44, a[1]) + 'px'; }
   });
   dr.addEventListener('pointerup', e => { const j = tr && tr.j; tr = null; dr.classList.remove('tempia'); if (!j) { const a = arti(e); if (a) siektiStoties(a[2]); } });
   dr.addEventListener('pointercancel', () => { tr = null; }); dr.addEventListener('pointerleave', () => { zen.hidden = true; });
@@ -133,5 +133,5 @@
     return `<div class="zmogus${z.r ? ' r' : ''}"><div><h3>${z.v}</h3><p>${z.k[0].toUpperCase() + z.k.slice(1)}. ${z.d}</p></div><div class="eile">${jer}<i class="tarpas" style="left:${a}%;width:${b - a}%"></i>${z.r ? '' : `<span class="pab" style="--b:${b}%">${z.x ? '† ' : ''}${z.pab}</span>`}</div></div>`;
   }).join('');
   const zm = (n, r) => `<svg class="zm ${r}"><use href="#zm-${r === 'sa' ? 'sa' : 'sg'}"/></svg>`.repeat(n || 0);
-  $('#apsauga').innerHTML = APSAUGA.map(r => `<div class="zmogus"><div><h3>${r.k}</h3><p>${r.d}. ${r.t} <span class="psl">(p. ${r.p})</span></p></div><div><div class="zm-eile" aria-hidden="true"><span>${zm(r.sa, 'sa')}</span><span>${zm(r.sg, 'sg')}${zm(r.zd, 'zd')}</span></div><p>Savi: ${r.sa}. Apsauga: ${r.sg || 'nėra'}${r.zd ? `, pažadėta dar ${r.zd}` : ''}.</p></div></div>`).join('');
+  $('#apsauga').innerHTML = APSAUGA.map(r => `<div class="zmogus"><div><h3>${r.k}</h3><p>${r.d.replace(/\.$/, '')}. ${r.t} <span class="psl">(p. ${r.p})</span></p></div><div><div class="zm-eile" aria-hidden="true"><span>${zm(r.sa, 'sa')}</span><span>${zm(r.sg, 'sg')}${zm(r.zd, 'zd')}</span></div><p>Savi: ${r.sa}. Apsauga: ${r.sg || 'nėra'}${r.zd ? `, pažadėta dar ${r.zd}` : ''}.</p></div></div>`).join('');
 })();

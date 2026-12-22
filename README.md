@@ -1,6 +1,6 @@
 # Našlaitėlio kelionė į Jeruzalę
 
-Interaktyvus puslapis apie Mikalojaus Kristupo Radvilos Našlaitėlio piligriminę kelionę (1582–1584): žemėlapis, 29 stotys, bendrakeleiviai, to meto vaizdai ir dienoraščio citatos.
+Interaktyvus puslapis apie Mikalojaus Kristupo Radvilos Našlaitėlio piligriminę kelionę (1582–1584): žemėlapis, 30 stočių, bendrakeleiviai, to meto vaizdai ir dienoraščio citatos.
 
 **Puslapis:** https://alaburda.github.io/naslaitelio-kelione/
 

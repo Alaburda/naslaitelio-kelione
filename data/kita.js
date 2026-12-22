@@ -28,5 +28,7 @@ window.APSAUGA = [
 { k:'Iš Jeruzalės į Jafą', d:'1583 m. liepa', sa:10, sg:2, t:'Vienas janyčaras iš Jeruzalės, antras prisidėjo Ramloje.', p:'71–75' },
 { k:'Jūra į Egiptą', d:'1583 m. rugpjūtis', sa:7, sg:2, t:'Achmetas ir dar vienas janyčaras. Laive iš viso buvo apie 40 žmonių.', p:'82' },
 { k:'Nilu prie Sakaros', d:'1583 m. rugsėjis', sa:6, sg:5, t:'Trys janyčarai ir du arabai nakties sargybai. Barkoje – devyni ilgi šautuvai.', p:'110' },
-{ k:'Per Italiją', d:'1584 m. kovas', sa:7, sg:0, t:'Apsaugos nebuvo, tik penki ilgi šautuvai. Čia juos ir apiplėšė.', p:'151–152' }
+{ k:'Per Italiją iki apiplėšimo', d:'1584 m. kovas', sa:7, sg:0, t:'Apsaugos nebuvo, tik penki ilgi šautuvai. Čia juos ir apiplėšė.', p:'151–152' },
+{ k:'Po apiplėšimo: iš Peskaros', d:'1584 m. kovo 21 d.', sa:7, sg:2, t:'Pranciškus, aštuonerius metus buvęs banditu, ir kunigas, kurio du broliai buvo banditai.', p:'155' },
+{ k:'Iš Džulianovos už Tronto upės', d:'1584 m. kovo 22 d.', sa:7, sg:5, t:'Išjojo su penkiais banditų pažįstamais. Palydovą davė ir vieno banditų vado motina.', p:'155–156' }
 ];
