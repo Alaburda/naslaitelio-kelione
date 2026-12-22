@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Našlaitėlio kelionė į Jeruzalę, 1582–1584</title>
+<meta name="description" content="Interaktyvus Mikalojaus Kristupo Radvilos Našlaitėlio piligriminės kelionės žemėlapis: 645 dienos, 29 stotys, bendrakeleiviai, to meto vaizdai ir dienoraščio citatos.">
+<meta property="og:title" content="Našlaitėlio kelionė į Jeruzalę, 1582–1584">
+<meta property="og:description" content="645 dienos iš Nesvyžiaus į Jeruzalę ir atgal: žemėlapis, dienoraščio citatos ir to meto vaizdai.">
+<meta property="og:image" content="https://alaburda.github.io/naslaitelio-kelione/img/og.jpg">
+<meta property="og:locale" content="lt_LT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a9c4b8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f1f2ec'/%3E%3Cpath d='M14 4h4v10h10v4H18v10h-4V18H4v-4h10z' fill='%23c2281d'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/grenze-l.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/stilius.css">
+</head>
+<body>
+<a class="praleisti" href="#kelione">Pereiti prie kelionės</a>
+
+<header class="pradzia" id="pradzia">
+  <canvas id="pradzios-zemelapis" role="img" aria-label="Kelionės maršrutas: iš Nesvyžiaus per Veneciją, Kretą ir Kiprą į Jeruzalę, tada per Egiptą, Kretą ir Italiją atgal"></canvas>
+  <div class="kartusas">
+    <h1>Našlaitėlio kelionė į&nbsp;Jeruzalę</h1>
+    <p>1582 m. rugsėjį Mikalojus Kristupas Radvila išvyko iš Nesvyžiaus ištesėti įžado. Namo grįžo po 645 dienų. Jeruzalėje ir jos apylinkėse iš jų praleido keturiolika.</p>
+    <a class="mygtukas" href="#isvykimas">Keliauti kartu</a>
+  </div>
+</header>
+
+<main>
+<section class="iziga" aria-labelledby="kodel">
+  <figure class="iziga-portretas"><button type="button" data-vaizdas="portretas"></button><figcaption></figcaption></figure>
+  <div class="iziga-tekstas">
+    <h2 id="kodel">Kodėl jis išvyko</h2>
+    <p>1575 m. dvidešimt šešerių Radvila sunkiai susirgo. Kankinamas galvos skausmų, jis davė įžadą: jei pasveiks, aplankys Kristaus kapą. Gydėsi užsienyje, bet išvykti vis nepavykdavo. 1580 m. iš Italijos jį sugrąžino maras ir karas su Maskva.</p>
+    <p>Kai 1582 m. pagaliau susiruošė, buvo Lietuvos didysis maršalka, vienas turtingiausių valstybės žmonių, ir tebesirgo. Karalius siūlė verčiau vykti į Romą, o popiežius davė suprasti, kad jo gaila.</p>
+    <blockquote class="didele">
+      <p>„O jei ten ir baigčiau savo gyvenimą, nesigailėsiu: man pakaks, kad mano kūno akys mato tas šventas vietas, o aš, nuodėmingas, ištesiu pažadą Viešpačiui Dievui.“</p>
+      <details><summary>Originalas lenkiškai</summary><p lang="pl">A choć już tam dokonam żywota mego, nie żal mi będzie, dosyć mając na tym, iż ty święte miejsca oczy moje cielesne oglądają, a ja grzeszną moję obietnicę wypełnię Panu Bogu.</p><p>Czubek 1925, p. 4</p></details>
+    </blockquote>
+    <p>Kelyje Radvila rašė dienoraštį. Šis puslapis seka jį diena po dienos.</p>
+  </div>
+</section>
+
+<section class="kelione" id="kelione" aria-label="Kelionė">
+  <div class="zemelapis">
+    <div class="drobe">
+      <canvas id="zemelapis" role="img" aria-label="Žemėlapis su nueitu keliu"></canvas>
+      <div class="zem-valdymas" role="group" aria-label="Žemėlapio valdymas">
+        <button type="button" id="arciau" aria-label="Priartinti">+</button>
+        <button type="button" id="toliau" aria-label="Atitolinti">−</button>
+        <button type="button" id="visas">Visas kelias</button>
+      </div>
+      <div class="zenklas" id="zenklas" hidden></div>
+    </div>
+    <div class="laikas">
+      <div class="laikas-virsus">
+        <button type="button" id="atgal" aria-label="Ankstesnė stotis">←</button>
+        <p aria-live="polite"><strong id="data"></strong><span id="diena"></span></p>
+        <button type="button" id="pirmyn" aria-label="Kita stotis">→</button>
+      </div>
+      <div class="liniuote" id="liniuote" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="stotys" id="stotys"></div>
+</section>
+
+<section class="dienos" aria-labelledby="dienos-h">
+  <div class="juosta">
+    <h2 id="dienos-h">Kur dingo 645 dienos</h2>
+    <p class="ivadas">Kiekvienas langelis – viena diena. Tikslui teko dvi savaitės. Beveik dvidešimt kartų daugiau laiko Radvila pralaukė ir prasirgo uostuose.</p>
+    <ul class="legenda" id="legenda"></ul>
+    <div class="langeliai-apvalkalas"><div class="langeliai" id="langeliai" role="img" aria-label="645 kelionės dienos: 14 Jeruzalėje ir apylinkėse, 271 Venecijoje ir Kretoje, 360 kelyje"></div><div class="zenklas" id="dienos-zenklas" hidden></div></div>
+    <details class="lentele"><summary>Dienos pagal kelionės dalis</summary><table><thead><tr><th scope="col">Kelionės dalis</th><th scope="col">Nuo</th><th scope="col">Dienų</th></tr></thead><tbody id="dienu-lentele"></tbody></table></details>
+  </div>
+</section>
+
+<section class="palyda" aria-labelledby="palyda-h">
+  <div class="juosta">
+    <h2 id="palyda-h">Kas keliavo kartu</h2>
+    <p class="ivadas">Kunigaikštis pasiėmė vos kelis žmones. Penki iš jų kartu su juo tapo Šventojo Kapo riteriais. Juosta rodo, kada dienoraštis liudija žmogų buvus kartu, o užrašas prie jos galo – kur keliai išsiskyrė.</p>
+    <div class="palyda-grafikas" id="palyda"></div>
+  </div>
+</section>
+
+<section class="liko" aria-labelledby="liko-h">
+  <div class="juosta">
+    <h2 id="liko-h">Ką parsivežė ir ką prarado</h2>
+    <div class="liko-tinklas">
+      <div class="liko-tekstas">
+        <h3>Parvežė</h3>
+        <p>Nesvyžiaus bažnyčiai – stulpo, prie kurio, pasak tradicijos, buvo plaktas Kristus, skeveldrą ir manos nuo šv. Mikalojaus kapo Baryje. Dar parsigabeno Jordano vandens ir degančių akmenų nuo Negyvosios jūros. Iš žvėryno dalis nuskendo per audrą, trys kalnų ožiai nugaišo.</p>
+        <h3>Prarado</h3>
+        <p>Dvi mumijas – jas prarijo jūra prie Karpato. Apie 200 cekinų, 200 skudų ir rytietiškus suvenyrus atėmė plėšikai prie Peskaros. Chirurgas Scholtzas liko palaidotas Kaire, tarnas vokietis nuskendo prie Zanto.</p>
+        <h3>Parašė</h3>
+        <p>Dienoraštis plito nuorašais, kol 1601 m. Braunsberge pasirodė lotyniškai, Tomaszo Treterio perdirbtas į keturis laiškus. 1603 m. jis išėjo vokiškai, 1607 m. – išverstas atgal į lenkų kalbą. Pats lenkiškas originalas išspausdintas tik 1925 m.</p>
+      </div>
+      <div class="liko-vaizdai">
+        <figure class="v-lazda"><button type="button" data-vaizdas="lazda"></button><figcaption></figcaption></figure>
+        <figure><button type="button" data-vaizdas="dovanos"></button><figcaption></figcaption></figure>
+        <figure class="v-knyga"><button type="button" data-vaizdas="knyga1"></button><figcaption></figcaption></figure>
+        <figure><button type="button" data-vaizdas="knyga3"></button><figcaption></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="saltiniai" aria-labelledby="salt-h">
+  <div class="juosta">
+    <h2 id="salt-h">Šaltiniai ir pastabos</h2>
+    <div class="salt-tinklas">
+      <div>
+        <h3>Tekstas</h3>
+        <p>Pasakojimas remiasi lenkišku dienoraščiu: <cite>Mikołaja Krzysztofa Radziwiłła peregrynacja do Ziemi Świętej (1582–1584)</cite>, parengė Janas Czubekas, Krokuva, 1925 (<a href="https://bc.radom.pl/Content/44300/18-474.pdf">skaitmeninė kopija, PDF</a>).</p>
+        <p>Citatas iš senosios lenkų kalbos specialiai šiam puslapiui išvertė dirbtinis intelektas (Claude). Vertimas neoficialus, todėl prie kiekvienos citatos yra originalas su puslapio numeriu. Visą kelionę lietuviškai galima skaityti Onos Matusevičiūtės vertimu <cite>Kelionė į Jeruzalę</cite>.</p>
+      </div>
+      <div>
+        <h3>Datos</h3>
+        <p>Pagal dienoraštį Radvila išvyko 1582 m. rugsėjo 16 d. senuoju kalendoriumi, tai yra rugsėjo 26 d. naujuoju. Kitos datos dienoraštyje jau grigališkos, tad bendra trukmė – 645 dienos. Grįžimo data čia – liepos 2-oji, kaip dienoraštyje; kai kur nurodoma liepos 7-oji.</p>
+        <h3>Žemėlapis</h3>
+        <p>Krantai ir upės – <a href="https://www.naturalearthdata.com/">Natural Earth</a>, tad matote šiandienos pakrantes. Jūros kelias tarp uostų nubrėžtas apytiksliai. Brūkšniuota linija žymi atkarpas, kurių dienoraštis neaprašo.</p>
+      </div>
+      <div>
+        <h3>Vaizdai</h3>
+        <p>Dauguma raižinių sukurti 1567–1604 m. Daug jų – iš Jeano Zuallarto knygos: šis flamandas Šventąją Žemę aplankė 1586 m., vos trejais metais po Radvilos. Vėlesni vaizdai taip ir pažymėti.</p>
+        <details><summary>Visų vaizdų autorystė ir licencijos</summary><ul id="kreditai"></ul></details>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><p>Kodas ir duomenys – <a href="https://github.com/Alaburda/naslaitelio-kelione">GitHub</a>. Šriftai – Grenze Gotisch, Alegreya, Alegreya Sans (SIL OFL).</p></footer>
+
+<dialog id="perziura" aria-label="Vaizdo peržiūra"><button type="button" class="uzdaryti" aria-label="Uždaryti">×</button><img alt=""><div class="perziura-apie"></div></dialog>
+<noscript><p class="be-js">Kelionės žemėlapiui ir stotims parodyti reikia „JavaScript“.</p></noscript>
+<script src="data/geo.js"></script><script src="data/stotys.js"></script><script src="data/kita.js"></script><script src="data/vaizdai.js"></script>
+<script src="js/zemelapis.js"></script><script src="js/puslapis.js"></script>
+</body>
+</html>
