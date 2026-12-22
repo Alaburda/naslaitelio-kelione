@@ -10,8 +10,8 @@
 @font-face{font-family:"Grenze Gotisch";src:url(../fonts/grenze-le.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-2BA,U+1E00-1EFF}
 
 :root{
-  --jura:#a9c4b8;--jura-tamsi:#5d877b;--popierius:#f1f2ec;--popierius-2:#e3e8e0;
-  --rasalas:#16232b;--rasalas-2:#48565c;--cinoberis:#b8241a;--linija:#b9c4bd;
+  --jura:#a9c4b8;--jura-tamsi:#5d877b;--popierius:#f4ecdb;--popierius-2:#eadfc8;
+  --rasalas:#16232b;--rasalas-2:#4a5356;--cinoberis:#b8241a;--linija:#cfc3aa;
   --antr:"Grenze Gotisch","Alegreya",serif;--tekst:Alegreya,Georgia,serif;--sans:"Alegreya Sans","Segoe UI",sans-serif;
   --krastas:clamp(1.25rem,4vw,4rem);
 }

@@ -3,7 +3,7 @@
   const merc = la => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360)) * 180 / Math.PI;
   const M60 = merc(60);
   const proj = ([lo, la]) => [(lo - 3) * 20, (M60 - merc(la)) * 20];
-  const SP = { jura: '#a9c4b8', banga: '#7fa497', zeme: '#f1f2ec', rasalas: '#16232b', blankus: '#5b6a6e', cinoberis: '#b8241a' };
+  const SP = { jura: '#a9c4b8', banga: '#7fa497', zeme: '#f4ecdb', rasalas: '#16232b', blankus: '#5a6064', cinoberis: '#b8241a' };
 
   const kelias2d = (rinkinys, uzdaryti) => {
     const p = new Path2D();
@@ -190,7 +190,7 @@
         c.letterSpacing = '0px';
       };
       for (const [t, lo, la, mn] of VANDENYS) if (v.m >= mn && (v.m < 9 || mn > 9)) placiai(t, lo, la, `italic 400 ${mazas ? 14 : 17}px Alegreya, serif`, '#2f5a50', SP.jura);
-      if (v.m < 5) for (const [t, lo, la, mn = 0] of SALYS) if (v.m >= mn) placiai(t, lo, la, `400 ${mazas ? 12 : 14}px "Alegreya Sans", sans-serif`, '#75837f', SP.zeme);
+      if (v.m < 5) for (const [t, lo, la, mn = 0] of SALYS) if (v.m >= mn) placiai(t, lo, la, `400 ${mazas ? 12 : 14}px "Alegreya Sans", sans-serif`, '#6f6b5c', SP.zeme);
     }
     // Perėjimas prie stoties: žymeklis eina keliu, kamera seka
     eiti(i, { greitai = false, vaizdas = null, trukme } = {}) {
