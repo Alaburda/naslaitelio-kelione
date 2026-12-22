@@ -44,7 +44,7 @@
       <h2>${s.t}</h2><p class="kur">${s.p}</p>${im}
       ${s.txt.map(t => `<p>${t}</p>`).join('')}
       ${s.q.map(q => `<blockquote>${q.kas ? `<p class="kas">${q.kas}:</p>` : ''}<p class="lt">${/^„/.test(q.lt) ? q.lt.replace(/^„(.*)“$/, '„$1“') : `„${q.lt}“`}</p><details><summary>Originalas lenkiškai</summary><p lang="pl">${q.pl}</p><p>Czubek 1925, p. ${q.p}</p></details></blockquote>`).join('')}
-      ${su.length ? `<p class="su">Kartu keliavo: ${su.join(', ')}.</p>` : ''}
+      ${su.length || s.sarga ? `<p class="su">${su.length ? `Kartu keliavo: ${su.join(', ')}.` : ''}${s.sarga ? ` Apsauga: ${s.sarga}.` : ''}</p>` : ''}
     </article>`;
   }).join('');
 
@@ -132,4 +132,6 @@
     const a = pr(diena(z.nuo)), b = pr(diena(z.iki));
     return `<div class="zmogus${z.r ? ' r' : ''}"><div><h3>${z.v}</h3><p>${z.k[0].toUpperCase() + z.k.slice(1)}. ${z.d}</p></div><div class="eile">${jer}<i class="tarpas" style="left:${a}%;width:${b - a}%"></i>${z.r ? '' : `<span class="pab" style="--b:${b}%">${z.x ? '† ' : ''}${z.pab}</span>`}</div></div>`;
   }).join('');
+  const zm = (n, r) => `<svg class="zm ${r}"><use href="#zm-${r === 'sa' ? 'sa' : 'sg'}"/></svg>`.repeat(n || 0);
+  $('#apsauga').innerHTML = APSAUGA.map(r => `<div class="zmogus"><div><h3>${r.k}</h3><p>${r.d}. ${r.t} <span class="psl">(p. ${r.p})</span></p></div><div><div class="zm-eile" aria-hidden="true"><span>${zm(r.sa, 'sa')}</span><span>${zm(r.sg, 'sg')}${zm(r.zd, 'zd')}</span></div><p>Savi: ${r.sa}. Apsauga: ${r.sg || 'nėra'}${r.zd ? `, pažadėta dar ${r.zd}` : ''}.</p></div></div>`).join('');
 })();
