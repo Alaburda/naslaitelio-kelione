@@ -35,6 +35,7 @@
         } else { p.moveTo(x, y); yra = true; }
         lx = x; ly = y; lk = k; laukia = false;
       }
+      if (laukia) p.lineTo(X, Y); // be paskutinio taško žiedas užsidarytų skersai kadro
       p.closePath();
     }
     return p;

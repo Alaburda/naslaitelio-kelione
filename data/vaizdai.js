@@ -64,7 +64,7 @@ window.VAIZDAI = {
  },
  "dovanos": {
   "t": "Radvilos dovanos ir jo rožinis",
-  "a": "Pofkos nuotrauka.",
+  "a": "Vikipedijos naudotojo Pofka nuotrauka.",
   "n": "",
   "w": 1080,
   "h": 810,
@@ -190,7 +190,7 @@ window.VAIZDAI = {
  },
  "knyga3": {
   "t": "Radvilos knyga muziejaus vitrinoje",
-  "a": "Pofkos nuotrauka.",
+  "a": "Vikipedijos naudotojo Pofka nuotrauka.",
   "n": "",
   "w": 1080,
   "h": 939,
@@ -217,7 +217,7 @@ window.VAIZDAI = {
  },
  "lazda": {
   "t": "Radvilos piligrimo lazda",
-  "a": "Pofkos nuotrauka.",
+  "a": "Vikipedijos naudotojo Pofka nuotrauka.",
   "n": "",
   "w": 294,
   "h": 1200,
@@ -253,7 +253,7 @@ window.VAIZDAI = {
  },
  "pasas": {
   "t": "Radvilos kelionės pasas",
-  "a": "Pofkos nuotrauka.",
+  "a": "Vikipedijos naudotojo Pofka nuotrauka.",
   "n": "",
   "w": 1080,
   "h": 619,
